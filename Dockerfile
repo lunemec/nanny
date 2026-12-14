@@ -1,4 +1,4 @@
-FROM docker.io/library/golang:1.27.1-alpine AS build
+FROM docker.io/library/golang:1.27.4-alpine AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -9,7 +9,7 @@ ARG GIT_COMMIT=unknown
 ARG BUILD_DATE=unknown
 RUN CGO_ENABLED=0 go build -trimpath -tags netgo -ldflags "-s -w -X nanny/pkg/version.Version=${VERSION} -X nanny/pkg/version.GitCommit=${GIT_COMMIT} -X nanny/pkg/version.BuildDate=${BUILD_DATE}" -o /nanny .
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 
 LABEL org.opencontainers.image.source="https://github.com/lunemec/nanny" \
       org.opencontainers.image.licenses="BSD-3-Clause"
